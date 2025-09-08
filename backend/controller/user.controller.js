@@ -1,0 +1,101 @@
+const db = require('../models')
+const User = db.user
+const userServices = require('../service/user.service')
+const httpStatus = require('http-status')
+const catchAsync = require('../utils/catchAsync')
+
+const Op = db.Sequelize.Op
+const getPagination = (page, size) => {
+  const page_ = page <= 0 ? 0 : page - 1
+  const limit = size ? +size : 10
+  const offset = page_ ? page_ * limit : 0
+  return { limit, offset }
+}
+
+const getPagingData = (data, page, limit) => {
+  const { count: total, rows } = data
+  const current_page = page <= 0 ? 1 : page
+  const total_page = Math.ceil(total / limit)
+
+  return {
+    meta: {
+      total,
+      limit,
+      current_page,
+      total_page,
+    },
+    data: rows,
+  }
+}
+
+
+const signUp = catchAsync(async (req, res) => {
+  const user = await userServices.createUser(req.body)
+  if (user) {
+    res.send({ user })
+    return
+  }
+  res.status(httpStatus.CONFLICT).send({
+    message: 'User already exists',
+  })
+})
+
+const getUserById = catchAsync(async (req, res) => {
+  const user = await userServices.getUserById(req.params.id)
+  if (!user) {
+    res.send({
+      message: 'User not found',
+    })
+    return
+  }
+  res.send({ user })
+})
+const updateUser = catchAsync(async (req, res) => {
+  const row = await userServices.updateUserById(req.params.id, req.body)
+  if (!row) {
+    res.send({
+      message: 'User not found',
+    })
+    return
+  }
+
+  res.send(await userServices.getUserById(req.params.id))
+})
+const deleteUser = catchAsync(async (req, res) => {
+  const deleted = await userServices.deleteUserById(req.params.id)
+  if (!deleted) {
+    res.send({
+      message: 'User not found',
+    })
+  }
+  res.status(httpStatus.NO_CONTENT).send()
+})
+
+const getAllUsers = catchAsync(async (req, res) => {
+  const page = parseInt(req.query.page)
+  const size = parseInt(req.query.limit)
+  const { limit, offset } = getPagination(page, size)
+
+  User.findAndCountAll({ limit, offset })
+    .then((data) => {
+      const response = getPagingData(data, page, limit)
+      res.status(httpStatus.OK).send({
+        status: 'SUCCESS',
+        code: httpStatus.OK,
+        ...response,
+      })
+    })
+    .catch((err) => {
+      res.status(500).send({
+        message: err.message || 'Some error occurred.',
+      })
+    })
+})
+
+module.exports = {
+  signUp,
+  getUserById,
+  updateUser,
+  deleteUser,
+  getAllUsers,
+}

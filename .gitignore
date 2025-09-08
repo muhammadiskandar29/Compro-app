@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+.env >> .gitignore
+.end
+node_modules/
+*.zip
+*.rar
+dist/
+build/
+.env

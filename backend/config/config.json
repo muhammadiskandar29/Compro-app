@@ -1,0 +1,23 @@
+{
+  "development": {
+    "username": "u1722056_dev",
+    "password": "BismillahAlhamdulillah",
+    "database": "u1722056_hugearns",
+    "host": "103.163.138.80",
+    "dialect": "mysql"
+  },
+  "test": {
+    "username": "u1722056_dev",
+    "password": "BismillahAlhamdulillah",
+    "database": "u1722056_hugearns",
+    "host": "103.163.138.80",
+    "dialect": "mysql"
+  },
+  "production": {
+    "username": "u1722056_dev",
+    "password": "BismillahAlhamdulillah",
+    "database": "u1722056_hugearns",
+    "host": "103.163.138.80",
+    "dialect": "mysql"
+  }
+}

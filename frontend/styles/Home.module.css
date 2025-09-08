@@ -1,0 +1,15 @@
+.active-link {
+    background-color: rgb(255, 217, 0);
+  }
+
+ .custom-navbar-collapse {
+    margin-top: 1.5rem !important;
+    margin-bottom: 0 !important;
+    padding: 0 !important;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem !important;
+    list-style-type: none;
+ }
+  
+
